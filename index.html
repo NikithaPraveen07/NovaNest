@@ -1,32 +1,21 @@
-<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>NovaNest</title><link rel="stylesheet" href="style.css"></head><body>
-<button id="menu" aria-label="Menu">☰</button>
-<nav id="side"><h1>✦ NovaNest</h1>
-<a data-p="dash">🏠 Dashboard</a><a data-p="tasks">✅ All Tasks</a><a data-p="acad">📚 Academics</a><a data-p="career">🚀 Career & Skills</a><a data-p="hob">🎨 Hobbies</a><a data-p="money">💰 Business & Money</a><a data-p="well">🌿 Wellness</a><a data-p="grow">📓 Personal Growth</a><a data-p="vis">🌠 Vision Board</a><a data-p="cust">🎛️ Customize</a></nav>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>NovaNest</title>
+<meta name="claude:search" content="NovaNest is an all-in-one life planner for students and working professionals with sign in. It has a dashboard with an editable focus timer and countdown, customisable timetable, goals, notes with PDF and PPT uploads, career growth, money, habit and mood tracker, travel planner, locked journal and music corner. Galaxy, pink, lavender, sage and cream themes.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="auth" hidden></div>
+<div id="app" hidden>
+<aside><div class="logo">✦ NovaNest</div><nav id="nav"></nav></aside>
 <main>
-<section id="dash" class="pg"><div class="card banner"><h2>Welcome back ✨</h2><p id="date"></p><p id="motive"></p></div>
-<div class="grid">
-<div class="card"><h3>🔔 Today's Reminders</h3><form data-f="task" class="row"><input name="t" placeholder="Add a task" required><select name="imp"><option value="r">🔴 Very important</option><option value="o">🟠 Medium</option><option value="g">🟢 Still have time</option><option value="y">🟡 Not very</option></select><button>Add</button></form><ul id="dtasks" class="list"></ul><a class="link" data-p="tasks">Open all tasks →</a></div>
-<div class="card stick"><h3>🌠 Vision Board</h3><span class="stk" style="top:-18px;right:-10px;--r:14deg">🦋</span><span class="stk" style="bottom:-16px;left:-8px;--r:-12deg">⭐</span><span class="stk" style="top:46%;left:-16px;--r:-8deg">🌙</span><div class="frame tall" data-p="vis"><img id="vbp" alt=""><label class="plus">+<input type="file" accept="image/*" data-img="vb" hidden></label></div></div>
-<div class="card wide"><h3>🎵 Music Library</h3><label class="btn">+ Add songs<input type="file" accept="audio/*" multiple id="songin" hidden></label><form data-f="spot" class="row"><input name="u" placeholder="Paste a Spotify link (song, album or playlist)" required><button>Add</button></form><div id="spots" class="spots"></div>
-<div id="player"><b id="now">Pick a song</b><div class="row"><button id="pp">▶</button><input type="range" id="seek" value="0" max="100"><input type="range" id="vol" min="0" max="1" step=".05" value=".8"></div></div><audio id="au"></audio><div id="songs" class="songs"></div></div>
-<div class="card quote"><h3>💬 Inspiration</h3><p id="q"></p><div class="row"><button id="nq">Next</button></div><form data-f="quote" class="row"><input name="t" placeholder="Add your own quote" required><button>Save</button></form></div>
-<div class="card stick"><h3>📸 Favourite Photo</h3><span class="stk" style="top:-18px;left:-10px;--r:-14deg">🌸</span><span class="stk" style="bottom:-16px;right:-8px;--r:10deg">🧸</span><span class="stk" style="top:40%;right:-16px;--r:12deg">💜</span><div class="frame polaroid"><img id="favp" alt=""><label class="plus">+<input type="file" accept="image/*" data-img="fav" hidden></label></div></div>
-</div></section>
-<section id="tasks" class="pg"><div class="card"><h2>All Tasks</h2><form data-f="task" class="row"><input name="t" placeholder="Task" required><input type="date" name="due"><select name="imp"><option value="r">🔴 Very important</option><option value="o">🟠 Medium</option><option value="g">🟢 Still have time</option><option value="y">🟡 Not very</option></select><button>Add</button></form>
-<div class="row tabs" id="tf"><button data-fl="all">All</button><button data-fl="today">Today</button><button data-fl="up">Upcoming</button><button data-fl="done">Completed</button></div><ul id="tlist" class="list"></ul></div></section>
-<section id="acad" class="pg"><div class="grid"><div class="card"><h2>Overview</h2><p id="aov"></p><p class="muted">Coming soon: timetables, deadlines, progress, past papers, AI notes.</p><form data-f="folder" class="row"><input name="n" placeholder="New subject folder" required><button>Add</button></form><div id="folders" class="row wrap"></div></div>
-<div class="card"><h2>📅 Calendar</h2><div class="row"><button id="cp">‹</button><b id="cm"></b><button id="cn">›</button></div><div id="cal" class="cal"></div><ul id="cday" class="list"></ul></div></div>
-<div class="card"><h3>✍️ Write a note</h3><form data-f="note"><input type="hidden" name="id"><input name="t" placeholder="Title" required><select name="s" id="nsub"></select><textarea name="b" placeholder="Write your note…" required></textarea><div class="row"><button>Save note</button><button type="button" id="nw">⬇ Word</button><button type="button" id="np">⬇ PDF</button></div></form></div>
-<div class="grid"><div class="card"><h3>Saved notes</h3><ul id="notes" class="list"></ul></div><div class="card"><h3>📎 Files (PDF, Word, PPT)</h3><label class="btn">+ Upload to selected folder<input type="file" id="fup" accept=".pdf,.doc,.docx,.ppt,.pptx" multiple hidden></label><ul id="files" class="list"></ul></div></div></section>
-<section id="career" class="pg"><div class="card"><h2>Career & Skills</h2><form data-f="career" class="row"><select name="c"><option>Career goal</option><option>Skill to develop</option><option>Project</option><option>Internship plan</option><option>Certification</option><option>Learning goal</option></select><input name="t" placeholder="Details" required><button>Save</button></form><div id="clist"></div></div></section>
-<section id="hob" class="pg"><div class="card"><h2>Hobbies</h2><form data-f="hobby" class="row"><input name="t" placeholder="Badminton, dancing, drawing…" required><select name="s"><option>Doing</option><option>Want to explore</option></select><button>Add</button></form><ul id="hlist" class="list"></ul></div></section>
-<section id="money" class="pg"><div class="card"><h2>Business & Money</h2><div class="row stats" id="mtot"></div><form data-f="money" class="row"><select name="k"><option value="saved">Saved</option><option value="spent">Spent</option><option value="invested">Investment</option></select><input type="number" name="a" min="0.01" step="0.01" placeholder="₹ Amount" required><input name="d" placeholder="Description" required><button>Add</button></form><ul id="mlist" class="list"></ul></div></section>
-<section id="well" class="pg"><div class="card"><h2>🌿 Habit Tracker</h2><div class="row"><button id="wp" aria-label="Previous month">‹</button><b id="wm"></b><button id="wn" aria-label="Next month">›</button></div><form data-f="habit" class="row"><input name="t" placeholder="Add a habit, e.g. Drink water" required><button>Add habit</button></form></div>
-<div class="wlay"><div id="habits"></div><div class="card sum" id="wsum"></div></div></section>
-<section id="grow" class="pg"><div class="card"><h2>📓 Journal</h2><div id="lock" class="row"></div><div id="jbox"><form data-f="journal"><input name="t" placeholder="Title" required><select name="m"><option>😊 Happy</option><option>😌 Calm</option><option>🔥 Motivated</option><option>🙂 Okay</option><option>😴 Tired</option></select><textarea name="b" rows="6" placeholder="How was your day?" required></textarea><button>Save entry</button></form><ul id="jl" class="list"></ul></div></div></section>
-<section id="vis" class="pg"><div class="grid"><div class="card stick"><h2>Vision Board</h2><span class="stk" style="top:-18px;right:-10px;--r:12deg">✨</span><span class="stk" style="bottom:-16px;left:-8px;--r:-10deg">🍓</span><div class="frame big"><img id="vbb" alt=""><label class="plus">+<input type="file" accept="image/*" data-img="vb" hidden></label></div></div><div class="card"><h3>Goals</h3><form data-f="goal" class="row"><input name="t" placeholder="A goal I'm working toward" required><button>Add</button></form><ul id="gl" class="list"></ul></div></div></section>
-<section id="cust" class="pg"><div class="card"><h2>Customize</h2><div class="row wrap" id="themes"></div><p>Custom colour: <input type="color" id="cc" value="#a78bfa"></p></div>
-<div class="card"><h3>🖼️ Backgrounds</h3><p class="muted">Use any picture you love: your fav anime, a place, aesthetic art, anything.</p>
-<div class="row"><label class="btn">+ Page background<input type="file" accept="image/*" data-bgk="bg" hidden></label><button data-bgr="bg">Remove</button><label>Dim <input type="range" id="bgd" min="0" max=".85" step=".05"></label></div>
-<div class="row wrap"><label class="btn">+ Sidebar picture<input type="file" accept="image/*" data-bgk="side" hidden></label><button data-bgr="side">Remove</button></div></div></section>
-</main><script src="script.js"></script></body></html>
+<div class="top"><span class="pill" id="who"></span><select id="theme" onchange="setTheme(this.value)"><option value="galaxy">🌌 Galaxy</option><option value="pink">🌸 Pink</option><option value="lavender">💜 Lavender</option><option value="sage">🌿 Sage</option><option value="cream">🍯 Cream</option><option value="light">☀️ Light</option></select><button class="b" onclick="logout()">Sign out</button></div>
+<div id="v"></div>
+</main>
+</div>
+<script src="script.js"></script>
+</body>
+</html>
